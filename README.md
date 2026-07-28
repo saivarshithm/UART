@@ -73,7 +73,7 @@ Idle (1) ---> [Start Bit: 0] ---> [Data Bits: LSB to MSB] ---> [Parity Bit (Opti
 
 1. **Idle State**: High line state (`1`).
 2. **Start Bit**: Low logic pulse (`0`) marking the start of transmission.
-3. **Data Payload**: Configurable $N$ data bits (default = 8 bits), sent Least Significant Bit (LSB) first.
+3. **Data Payload**: Configurable N data bits (default = 8 bits), sent Least Significant Bit (LSB) first.
 4. **Parity Bit (Optional)**: Error detection bit calculated based on the data payload.
 5. **Stop Bit**: High logic pulse (`1`) marking frame termination.
 
@@ -85,17 +85,18 @@ Idle (1) ---> [Start Bit: 0] ---> [Data Bits: LSB to MSB] ---> [Parity Bit (Opti
 
 Generates two synchronous timing reference tick signals based on the input clock frequency (`CLK_FREQ`) and desired baud rate (`BAUD_RATE`):
 
-* **`tx_tick`**: Fires once per bit period ($1\times$ Baud rate).
-* **`rx_tick`**: Fires $16\times$ faster than the baud rate ($16\times$ oversampling clock).
+* **`tx_tick`**: Fires once per bit period (1x Baud rate).
+* **`rx_tick`**: Fires 16x faster than the baud rate (16x oversampling clock).
 
 #### Mathematical Formulas
-$$\text{TX\_DIVISOR} = \frac{\text{CLK\_FREQ}}{\text{BAUD\_RATE}}$$
 
-$$\text{RX\_DIVISOR} = \frac{\text{CLK\_FREQ}}{\text{BAUD\_RATE} \times 16}$$
+$$N_{\text{tx}} = \frac{f_{\text{clk}}}{f_{\text{baud}}}$$
 
-For a $50\text{ MHz}$ system clock and $9600$ Baud:
-* $\text{TX\_DIVISOR} = \frac{50,000,000}{9600} \approx 5208\text{ clock cycles}$
-* $\text{RX\_DIVISOR} = \frac{50,000,000}{9600 \times 16} \approx 325\text{ clock cycles}$
+$$N_{\text{rx}} = \frac{f_{\text{clk}}}{f_{\text{baud}} \times 16}$$
+
+For a 50 MHz system clock (`CLK_FREQ = 50_000_000`) and 9600 Baud (`BAUD_RATE = 9600`):
+* **Tx Divisor (`TX_DIVISOR`)**: $N_{\text{tx}} = \frac{50,000,000}{9600} \approx 5208 \text{ clock cycles}$
+* **Rx Divisor (`RX_DIVISOR`)**: $N_{\text{rx}} = \frac{50,000,000}{9600 \times 16} \approx 325 \text{ clock cycles}$
 
 ---
 
@@ -141,7 +142,7 @@ bit_index < 7           | bit_index == 7         |
 
 ### 3. UART Receiver (`rtl/uart_rx.v`)
 
-The receiver samples serial line input (`rx`) using $16\times$ oversampling (`rx_tick`) to reconstruct parallel data and verify protocol integrity.
+The receiver samples serial line input (`rx`) using 16x oversampling (`rx_tick`) to reconstruct parallel data and verify protocol integrity.
 
 #### 16x Oversampling Algorithm & Glitch Protection
 
@@ -188,7 +189,7 @@ Outputs pass/fail assertions for received data bytes and logs framing or parity 
 
 | Parameter Name | Default Value | Description |
 | :--- | :--- | :--- |
-| `CLK_FREQ` | `50_000_000` ($50\text{ MHz}$) | Reference system clock frequency in Hz |
+| `CLK_FREQ` | `50_000_000` (50 MHz) | Reference system clock frequency in Hz |
 | `BAUD_RATE` | `9600` | Target serial communication baud rate in bits/sec |
 | `DATA_BITS` | `8` | Data payload width (bits per frame) |
 
