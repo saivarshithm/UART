@@ -94,8 +94,8 @@ $$\text{TX\_DIVISOR} = \frac{\text{CLK\_FREQ}}{\text{BAUD\_RATE}}$$
 $$\text{RX\_DIVISOR} = \frac{\text{CLK\_FREQ}}{\text{BAUD\_RATE} \times 16}$$
 
 For a $50\text{ MHz}$ system clock and $9600$ Baud:
-* $\text{TX\_DIVISOR} = \frac{50,000,000}{9600} \approx 5208$ clock cycles
-* $\text{RX\_DIVISOR} = \frac{50,000,000}{9600 \times 16} \approx 325$ clock cycles
+* $\text{TX\_DIVISOR} = \frac{50,000,000}{9600} \approx 5208\text{ clock cycles}$
+* $\text{RX\_DIVISOR} = \frac{50,000,000}{9600 \times 16} \approx 325\text{ clock cycles}$
 
 ---
 
@@ -178,7 +178,7 @@ Instantiates `baud_gen`, `uart_tx`, and `uart_rx`. Connects `tx` output line dir
 Automates end-to-end verification across all supported parity configurations:
 1. **No Parity Mode (`2'b00`)**: Sends `0x55` and `0xA3`.
 2. **Even Parity Mode (`2'b01`)**: Sends `0x0F`.
-3. **Odd Parity Mode (`2 meb10`)**: Sends `0xFF`.
+3. **Odd Parity Mode (`2'b10`)**: Sends `0xFF`.
 
 Outputs pass/fail assertions for received data bytes and logs framing or parity flags. Also generates a `uart_sim.vcd` waveform dump file.
 
